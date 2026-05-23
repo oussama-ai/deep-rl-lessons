@@ -1,0 +1,47 @@
+site_name: Deep RL & RLOps Courseware
+site_description: An engineering-first approach to Deep Reinforcement Learning.
+
+theme:
+  name: material
+  palette:
+    # Light mode configuration
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    # Dark mode configuration
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  features:
+    - navigation.tabs          # Top horizontal navigation
+    - navigation.sections      # Left-sidebar structural grouping
+    - navigation.expand        # Keep menus open by default
+    - content.code.copy        # Adds a "Copy" button to code blocks
+    - content.code.annotate    # Inline code annotations
+
+plugins:
+  - search                     # Client-side global search engine
+  - minify:
+      minify_html: true
+  - mermaid2                   # Kicks off the new diagram rendering engine
+
+markdown_extensions:
+  - admonition                 # Warning and tip boxes
+  - pymdownx.details           # Collapsible admonitions (code hiding)
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          # This connects the markdown compiler to your new plugin
+          format: !!python/name:mermaid2.fence_mermaid_custom
+  - pymdownx.tabbed:
+      alternate_style: true    # Interactive code switching tabs
+  - attr_list                  # Extra styling tags
